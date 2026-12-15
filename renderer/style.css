@@ -23,6 +23,19 @@ html, body {
 
 body { user-select: none; }
 
+#status {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  height: 48px;
+  padding: 8px 14px;
+  background: #19191b;
+  color: #e3d6ac;
+  font-size: 12px;
+  -webkit-app-region: no-drag;
+}
+
 .chrome {
   position: fixed;
   inset: 0 0 auto 0;
@@ -30,8 +43,8 @@ body { user-select: none; }
   -webkit-app-region: no-drag;
   display: flex;
   align-items: center;
-  height: 58px;
-  padding: 0 8px 0 14px;
+  height: 36px;
+  padding: 0 0 0 14px;
   background: rgba(0, 0, 0, 0.98);
   border-bottom: 1px solid #151517;
 }
@@ -58,7 +71,7 @@ body { user-select: none; }
 }
 
 .brand-name {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
@@ -90,7 +103,7 @@ body { user-select: none; }
   gap: 8px;
   min-width: 110px;
   max-width: 230px;
-  height: 34px;
+  height: 28px;
   padding: 0 9px 0 12px;
   color: var(--muted);
   background: var(--surface);
@@ -144,7 +157,7 @@ button { color: inherit; }
   align-items: center;
   justify-content: center;
   width: 34px;
-  height: 34px;
+  height: 28px;
   padding: 0;
   background: transparent;
   border: 0;
@@ -153,6 +166,19 @@ button { color: inherit; }
   font-family: "Segoe UI Symbol", "Segoe UI", sans-serif;
   font-size: 18px;
 }
+
+.update-button {
+  margin-right: 8px;
+  border: 0;
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: #10221b;
+  background: var(--accent);
+  font: 600 12px "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.update-button:hover { background: #c2f6e4; }
 
 .toolbar-icon {
   width: 16px;
@@ -166,7 +192,27 @@ button { color: inherit; }
 
 .tool-button { color: var(--muted); }
 .tool-button:hover { color: var(--text); background: #19191b; }
-.window-button { color: #b9b9bd; font-size: 16px; border-radius: 0; }
+.window-controls {
+  display: flex;
+  align-self: stretch;
+  margin-left: 0;
+}
+.toolbar { height: 100%; }
+.window-button {
+  width: 46px;
+  height: 100%;
+  flex: 0 0 46px;
+  padding: 0;
+  color: #e6e6e6;
+  font-family: "Segoe MDL2 Assets";
+  font-size: 10px;
+  font-weight: normal;
+  border-radius: 0;
+  cursor: default;
+}
+.window-button:focus-visible { outline: 1px solid white; outline-offset: -3px; }
+.window-button:active { background: #333; }
+.window-button.close-button:active { background: #a5212d; color: #fff; }
 .window-button:hover { color: var(--text); background: #222225; }
 .window-button.close-button:hover { background: #c42f3c; color: #fff; }
 

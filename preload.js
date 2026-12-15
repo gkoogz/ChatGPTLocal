@@ -4,6 +4,9 @@ contextBridge.exposeInMainWorld('chatgptLocal', {
   onState(callback) {
     ipcRenderer.on('tabs:state', (_event, state) => callback(state));
   },
+  installUpdate() {
+    ipcRenderer.send('updates:install');
+  },
   newTab(url) {
     ipcRenderer.send('tabs:new', url);
   },

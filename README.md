@@ -17,6 +17,28 @@ with compact minimize, maximize/restore and close controls.
   another app is active. ChatGPT Local must be running for the global shortcut
   to work.
 
+## Recovery
+
+ChatGPT Local retries DNS, offline, timeout, connection, and network access denied
+errors every nine seconds, including while minimized. A reconnect attempt that
+stalls before receiving an HTTP response also retries after nine seconds, including
+on the first load. ChatGPT HTTP 502 and 504 responses retry automatically.
+A verification page stays open for the user.
+
+- Crashed page and window-control renderers reload automatically. Repeated crashes
+  retry every nine seconds.
+- Restore, focus, unlock, and system resume restart pending recovery immediately
+  and repaint visible views. Window controls keep rendering in the background.
+- Slow loads show a notice after 45 seconds. Network errors remain visible with
+  automatic retries for connection failures and the Reload control available. Verification pages stay interactive; the app
+  does not automatically refresh or bypass Cloudflare challenges.
+- An unresponsive page or window-control renderer gets eight seconds to respond
+  before it is restarted. While minimized, the app also checks whether the home
+  page, active tab, and window controls still respond. Restarting a renderer may
+  lose unsent text.
+- Bounded recovery logs in the application profile contain event types and error
+  codes only, not URLs, cookies, or conversation content.
+
 ## Browser profile note
 
 Windows browsers protect their cookie databases with profile locks and account-
@@ -51,3 +73,14 @@ pnpm dist
 The build is unsigned in beta 0.1, so Windows SmartScreen may show the normal
 unsigned-publisher warning. The app does not install into or modify any game or
 other browser profile.
+## GitHub updates
+
+Windows builds check GitHub Releases 15 seconds after launch and every six hours.
+A newer release downloads in the background. Choose **Install & restart** in the
+title bar to apply it. Save drafts first. The portable build offers the Windows
+installer, which installs a separate copy. Closing the app does not apply updates.
+
+To publish, bump the version in package.json, commit on main, and run
+`./tools/release.ps1 -NotesFile work/release-notes.md` from a clean checkout
+with pnpm, Python/Pillow, Git and authenticated GitHub CLI. The script tests,
+packages, checks the installer hash, pushes main and creates the matching release.

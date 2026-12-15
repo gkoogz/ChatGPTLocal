@@ -1,6 +1,6 @@
 {
   "name": "chatgpt-local",
-  "version": "0.1.0-beta.11",
+  "version": "0.1.0-beta.20",
   "description": "A focused, borderless Windows container for the ChatGPT web app.",
   "main": "main.js",
   "author": "gkoogz",
@@ -9,7 +9,7 @@
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "start": "electron .",
-    "test": "node --check main.js && node --check preload.js && node --check renderer/app.js && python tools/generate_icons.py --check",
+    "test": "node --check main.js && node --check preload.js && node --check renderer/app.js && node --test tests/*.test.js && python tools/generate_icons.py --check",
     "icons": "python tools/generate_icons.py",
     "dist": "electron-builder --win --x64 --publish never",
     "dist:portable": "electron-builder --win portable --x64 --publish never",
@@ -24,9 +24,12 @@
     "productName": "ChatGPT Local",
     "artifactName": "ChatGPT-Local-${version}-${os}-${arch}.${ext}",
     "asar": true,
+    "publish": { "provider": "github", "owner": "gkoogz", "repo": "ChatGPTLocal" },
     "compression": "maximum",
     "files": [
       "main.js",
+      "recovery.js",
+      "updates.js",
       "preload.js",
       "renderer/**/*",
       "assets/icons/chatgpt-local-256.png",
@@ -41,11 +44,15 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
@@ -60,5 +67,8 @@
     "portable": {
       "artifactName": "ChatGPT-Local-${version}-portable.${ext}"
     }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }
